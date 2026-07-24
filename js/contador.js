@@ -1,30 +1,18 @@
-const pacienteNumber = document.getElementById('pacienteNumber')
-const experienciaNumber = document.getElementById('experienciaNumber')
-const satisfacaoNumber = document.getElementById('satisfacaoNumber')
-let contador = 0
-let contadorExperiencia = 0
-let contadorsatisfacao = 0
+function animarContador(elementId, valorFinal, prefixo = "", sufixo = "", duracao = 2) {
+  const elemento = document.getElementById(elementId);
+  const strongEl = elemento.querySelector("strong");
+  const contador = { valor: 0 }
 
-const updateContador = setInterval(()=> {
-    contador ++
-    pacienteNumber.innerHTML = ` <strong> +${contador} </strong> Pacientes`
-    if (contador >= 2000)
-    clearInterval(updateContador)
+  gsap.to(contador, {
+    valor: valorFinal,
+    duration: duracao,
+    ease: "power1.out",
+    onUpdate: () => {
+      strongEl.textContent = prefixo + Math.floor(contador.valor) + sufixo;
+    },
+  });
+}
 
-}, 1)
-
-const updateContador2 = setInterval(()=> {
-    contadorExperiencia ++
-    experienciaNumber.innerHTML = ` <strong> ${contadorExperiencia}+ </strong> Anos de experiência`
-    if (contadorExperiencia >= 10)
-    clearInterval(updateContador2)
-
-}, 800)
-
-const updateContador3 = setInterval(()=> {
-    contadorsatisfacao ++
-    satisfacaoNumber.innerHTML = ` <strong> ${contadorsatisfacao}% </strong> Satisfação`
-    if (contadorsatisfacao >= 98)
-    clearInterval(updateContador3)
-
-}, 80)
+animarContador("pacienteNumber", 2000, "+", "", 2);
+animarContador("experienciaNumber", 10, "", "+", 2);
+animarContador("satisfacaoNumber", 98, "", "%", 2);
